@@ -2,9 +2,19 @@ pipeline {
     agent any
 
     stages {
-        stage('Hello') {
+        stage('Check Python Version') {
             steps {
-                echo 'Hello World'
+                script {
+                    sh 'python3 --version'
+                }
+            }
+        }
+
+        stage('Run Python Script') {
+            steps {
+                script {
+                    sh 'python3 helloworld.py'
+                }
             }
         }
     }
